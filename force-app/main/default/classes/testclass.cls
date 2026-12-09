@@ -20,7 +20,7 @@
  * See the Apex Language Reference for more information about Testing and Code Coverage.
  */
 @isTest
-private class test_Test {
+private class testclass {
 
     @isTest
     static void testConstructor() {
