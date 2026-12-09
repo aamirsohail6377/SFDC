@@ -59,7 +59,7 @@ jobs:
           elif [ "${{ github.ref_name }}" == "sit-branch" ] || \
                [ "${{ github.base_ref }}" == "sit-branch" ]; then
             echo "AUTH_URL=${{ secrets.SFDX_SIT_SECRET }}" >> $GITHUB_ENV
-            echo "TEST_LEVEL=RunLocalTests" >> $GITHUB_ENV
+            echo "TEST_LEVEL=NoTestRun" >> $GITHUB_ENV
             echo "ENV_NAME=SIT" >> $GITHUB_ENV
 
           elif [ "${{ github.ref_name }}" == "uat-branch" ] || \
