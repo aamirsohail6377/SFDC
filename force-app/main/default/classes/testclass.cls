@@ -24,10 +24,10 @@ private class test_Test {
 
     @isTest
     static void testConstructor() {
-        Test.startTest();
+        System.Test.startTest();
         test instance = new test();
-        Test.stopTest();
+        System.Test.stopTest();
 
-        System.assertNotEquals(null, instance, 'The test class instance should be instantiated.');
+        System.assertNotEquals(null, instance, 'The class instance should be instantiated.');
     }
 }
