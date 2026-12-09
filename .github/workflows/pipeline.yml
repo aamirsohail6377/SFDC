@@ -18,15 +18,15 @@ name: Salesforce Delta Pipeline
 on:
   push:
     branches:
-      - develop
-      - sit
-      - uat
+      - dev-branch
+      - sit-branch
+      - uat-branch
       - main
   pull_request:
     branches:
-      - develop
-      - sit
-      - uat
+      - dev-branch
+      - sit-branch
+      - uat-branch
       - main
 
 jobs:
@@ -50,20 +50,20 @@ jobs:
 
       - name: Set Environment Variables by Branch
         run: |
-          if [ "${{ github.ref_name }}" == "develop" ] || \
-             [ "${{ github.base_ref }}" == "develop" ]; then
+          if [ "${{ github.ref_name }}" == "dev-branch" ] || \
+             [ "${{ github.base_ref }}" == "dev-branch" ]; then
             echo "AUTH_URL=${{ secrets.SALESFORCE_AUTH_URL_DEV }}" >> $GITHUB_ENV
             echo "TEST_LEVEL=NoTestRun" >> $GITHUB_ENV
             echo "ENV_NAME=DEV" >> $GITHUB_ENV
 
-          elif [ "${{ github.ref_name }}" == "sit" ] || \
-               [ "${{ github.base_ref }}" == "sit" ]; then
+          elif [ "${{ github.ref_name }}" == "sit-branch" ] || \
+               [ "${{ github.base_ref }}" == "sit-branch" ]; then
             echo "AUTH_URL=${{ secrets.SALESFORCE_AUTH_URL_SIT }}" >> $GITHUB_ENV
             echo "TEST_LEVEL=RunLocalTests" >> $GITHUB_ENV
             echo "ENV_NAME=SIT" >> $GITHUB_ENV
 
-          elif [ "${{ github.ref_name }}" == "uat" ] || \
-               [ "${{ github.base_ref }}" == "uat" ]; then
+          elif [ "${{ github.ref_name }}" == "uat-branch" ] || \
+               [ "${{ github.base_ref }}" == "uat-branch" ]; then
             echo "AUTH_URL=${{ secrets.SALESFORCE_AUTH_URL_UAT }}" >> $GITHUB_ENV
             echo "TEST_LEVEL=RunLocalTests" >> $GITHUB_ENV
             echo "ENV_NAME=UAT" >> $GITHUB_ENV
