@@ -20,14 +20,14 @@
  * See the Apex Language Reference for more information about Testing and Code Coverage.
  */
 @isTest
-private class test_Test {
+private class testclass {
 
     @isTest
     static void testConstructor() {
-        Test.startTest();
+        System.Test.startTest();
         test instance = new test();
-        Test.stopTest();
+        System.Test.stopTest();
 
-        System.assertNotEquals(null, instance, 'The test class instance should be instantiated.');
+        System.assertNotEquals(null, instance, 'The class instance should be instantiated.');
     }
 }
