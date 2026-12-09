@@ -1,0 +1,346 @@
+{
+  "rootFolder": "/Users/aamirsohail/SFDC/Sf",
+  "analyzedAt": "2026-12-09T04:38:41.187Z",
+  "rootStructure": [
+    {
+      "name": ".gitignore",
+      "type": "file",
+      "size": 823,
+      "lines": 49
+    },
+    {
+      "name": "README.md",
+      "type": "file",
+      "size": 4410,
+      "lines": 59
+    },
+    {
+      "name": "config",
+      "type": "dir"
+    },
+    {
+      "name": "eslint.config.js",
+      "type": "file",
+      "size": 1433,
+      "lines": 55
+    },
+    {
+      "name": "force-app",
+      "type": "dir"
+    },
+    {
+      "name": "jest.config.js",
+      "type": "file",
+      "size": 170,
+      "lines": 7
+    },
+    {
+      "name": "manifest",
+      "type": "dir"
+    },
+    {
+      "name": "package.json",
+      "type": "file",
+      "size": 1480,
+      "lines": 45
+    },
+    {
+      "name": "scripts",
+      "type": "dir"
+    },
+    {
+      "name": "sfdx-project.json",
+      "type": "file",
+      "size": 210,
+      "lines": 13
+    }
+  ],
+  "rootFileSnippets": {
+    "README.md": [
+      "# Salesforce DX Project",
+      "",
+      "Salesforce DX is a development approach that brings source-driven development, team collaboration, and continuous integration to the Salesforce Platform. Instead of working directly in an org through a web browser, you work with metadata as source files in a local DX project, track changes in version control, and deploy through automated processes.",
+      "",
+      "This project template gets you started with the tools and structure you need to build Salesforce applications using source control, scratch orgs, and the Salesforce CLI.",
+      "",
+      "## Prerequisites",
+      "",
+      "Before you start, make sure you have:",
+      ""
+    ],
+    "eslint.config.js": [
+      "const { defineConfig } = require('eslint/config');",
+      "const eslintJs = require('@eslint/js');",
+      "const jestPlugin = require('eslint-plugin-jest');",
+      "const auraConfig = require('@salesforce/eslint-plugin-aura');",
+      "const lwcConfig = require('@salesforce/eslint-config-lwc/recommended');",
+      "const globals = require('globals');",
+      "",
+      "module.exports = defineConfig([",
+      "// Aura configuration",
+      "{"
+    ],
+    "jest.config.js": [
+      "const { jestConfig } = require('@salesforce/sfdx-lwc-jest/config');",
+      "",
+      "module.exports = {",
+      "...jestConfig,",
+      "modulePathIgnorePatterns: ['<rootDir>/.localdevserver']",
+      "};",
+      ""
+    ],
+    "package.json": [
+      "{",
+      "\"name\": \"salesforce-app\",",
+      "\"private\": true,",
+      "\"version\": \"1.0.0\",",
+      "\"description\": \"Salesforce App\",",
+      "\"scripts\": {",
+      "\"lint\": \"eslint **/{aura,lwc}/**/*.js\",",
+      "\"test\": \"npm run test:unit\",",
+      "\"test:unit\": \"sfdx-lwc-jest\",",
+      "\"test:unit:watch\": \"sfdx-lwc-jest --watch\","
+    ],
+    "sfdx-project.json": [
+      "{",
+      "\"packageDirectories\": [",
+      "{",
+      "\"path\": \"force-app\",",
+      "\"default\": true",
+      "}",
+      "],",
+      "\"name\": \"Sf\",",
+      "\"namespace\": \"\",",
+      "\"sfdcLoginUrl\": \"https://login.salesforce.com\","
+    ]
+  },
+  "importantFolders": [
+    {
+      "path": ".sfdx/tools",
+      "category": "scripts",
+      "fileCount": 2962
+    },
+    {
+      "path": ".sfdx/tools/264/StandardApexLibrary",
+      "category": "core",
+      "fileCount": 2922
+    },
+    {
+      "path": ".sfdx/tools/264/StandardApexLibrary/AppLauncher",
+      "category": "frontend",
+      "fileCount": 13
+    },
+    {
+      "path": ".sfdx/tools/264/StandardApexLibrary/Approval",
+      "category": "frontend",
+      "fileCount": 6
+    },
+    {
+      "path": ".sfdx/tools/264/StandardApexLibrary/ConnectApi",
+      "category": "backend",
+      "fileCount": 1623
+    },
+    {
+      "path": ".sfdx/tools/264/StandardApexLibrary/QuickAction",
+      "category": "frontend",
+      "fileCount": 23
+    },
+    {
+      "path": ".sfdx/tools/264/StandardApexLibrary/Sfdc_Checkout",
+      "category": "build",
+      "fileCount": 5
+    },
+    {
+      "path": ".sfdx/tools/264/StandardApexLibrary/flowuiruntime",
+      "category": "frontend",
+      "fileCount": 3
+    },
+    {
+      "path": "config",
+      "category": "config",
+      "fileCount": 1
+    },
+    {
+      "path": "force-app",
+      "category": "frontend",
+      "fileCount": 0
+    },
+    {
+      "path": "force-app/main/default/applications",
+      "category": "frontend",
+      "fileCount": 0
+    },
+    {
+      "path": "force-app/main/default/contentassets",
+      "category": "assets",
+      "fileCount": 0
+    },
+    {
+      "path": "force-app/main/default/layouts",
+      "category": "build",
+      "fileCount": 0
+    },
+    {
+      "path": "force-app/main/default/staticresources",
+      "category": "assets",
+      "fileCount": 0
+    },
+    {
+      "path": "scripts",
+      "category": "scripts",
+      "fileCount": 2
+    }
+  ],
+  "readmeParagraphs": {
+    "root": "# Salesforce DX Project"
+  },
+  "totals": {
+    "numFiles": 3001,
+    "numDirs": 91,
+    "totalSizeBytes": 15854333,
+    "totalLinesOfCode": 7672
+  },
+  "fileCategories": {
+    "other": 2932,
+    "config": 25,
+    "test": 17,
+    "source": 26,
+    "documentation": 1
+  },
+  "linesOfCodePerLanguage": {
+    "TypeScript": 7610,
+    "JavaScript": 62
+  },
+  "filesPerLanguage": {
+    "TypeScript": 24,
+    "JavaScript": 2
+  },
+  "projectTypes": [
+    "JavaScript/Node.js"
+  ],
+  "frameworks": [
+    "React",
+    "Express.js"
+  ],
+  "entryPoints": [],
+  "ciCdTools": [],
+  "packageManagers": [
+    "npm/yarn"
+  ],
+  "topLevelDirectories": [
+    {
+      "name": "config",
+      "numFiles": 1,
+      "totalLoc": 0
+    },
+    {
+      "name": "manifest",
+      "numFiles": 1,
+      "totalLoc": 0
+    },
+    {
+      "name": "scripts",
+      "numFiles": 2,
+      "totalLoc": 0
+    }
+  ],
+  "detailedDirectories": [
+    {
+      "path": "scripts",
+      "name": "scripts",
+      "level": 1,
+      "numFiles": 2,
+      "totalLoc": 0,
+      "category": "Tools/Scripts",
+      "description": "Tools/Scripts module with 2 files",
+      "subdirectories": [
+        {
+          "path": "scripts/apex",
+          "name": "apex",
+          "level": 2,
+          "numFiles": 1,
+          "totalLoc": 0,
+          "category": "General",
+          "description": "General module with 1 files",
+          "subdirectories": []
+        },
+        {
+          "path": "scripts/soql",
+          "name": "soql",
+          "level": 2,
+          "numFiles": 1,
+          "totalLoc": 0,
+          "category": "General",
+          "description": "General module with 1 files",
+          "subdirectories": []
+        }
+      ]
+    },
+    {
+      "path": "config",
+      "name": "config",
+      "level": 1,
+      "numFiles": 1,
+      "totalLoc": 0,
+      "category": "Configuration",
+      "description": "Configuration module with 1 files",
+      "subdirectories": []
+    },
+    {
+      "path": "manifest",
+      "name": "manifest",
+      "level": 1,
+      "numFiles": 1,
+      "totalLoc": 0,
+      "category": "General",
+      "description": "General module with 1 files",
+      "subdirectories": []
+    }
+  ],
+  "architecturalInsights": {
+    "coreApplications": [],
+    "entryPointDetails": [],
+    "serviceArchitecture": {
+      "microservices": [],
+      "monoliths": [],
+      "libraries": []
+    },
+    "layeredArchitecture": {
+      "presentation": [],
+      "business": [],
+      "data": [],
+      "infrastructure": []
+    }
+  },
+  "largeFiles": [
+    {
+      "path": ".sfdx/tools/264/apex.db",
+      "sizeMb": 9.59
+    }
+  ],
+  "dependencies": {
+    "production": [],
+    "development": [
+      "@lwc/eslint-plugin-lwc",
+      "@prettier/plugin-xml",
+      "@salesforce/eslint-config-lwc",
+      "@salesforce/eslint-plugin-aura",
+      "@salesforce/eslint-plugin-lightning",
+      "@salesforce/sfdx-lwc-jest",
+      "eslint",
+      "eslint-plugin-import",
+      "eslint-plugin-jest",
+      "husky",
+      "lint-staged",
+      "prettier",
+      "prettier-plugin-apex"
+    ],
+    "total": 13
+  },
+  "complexity": {
+    "averageFileSize": 2.5564811729423527,
+    "maxFileSize": 100558.4384,
+    "nestedDepth": 0,
+    "estimatedComplexity": "very high"
+  }
+}
