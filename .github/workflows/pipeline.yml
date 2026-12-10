@@ -64,13 +64,13 @@ jobs:
                [ "${{ github.base_ref }}" == "aamir-branch" ]; then
             echo "AUTH_URL=${{ secrets.SFDX_AAMIRORG_SECRET }}" >> $GITHUB_ENV
             echo "TEST_LEVEL=NoTestRun" >> $GITHUB_ENV
-            echo "ENV_NAME=SIT" >> $GITHUB_ENV
+            echo "ENV_NAME=AAMIRORG" >> $GITHUB_ENV
           
           elif [ "${{ github.ref_name }}" == "harsh-branch" ] || \
                [ "${{ github.base_ref }}" == "harsh-branch" ]; then
             echo "AUTH_URL=${{ secrets.SFDX_HARSHORG_SECRET }}" >> $GITHUB_ENV
             echo "TEST_LEVEL=NoTestRun" >> $GITHUB_ENV
-            echo "ENV_NAME=SIT" >> $GITHUB_ENV
+            echo "ENV_NAME=HARSHORG" >> $GITHUB_ENV
           
           elif [ "${{ github.ref_name }}" == "sit-branch" ] || \
                [ "${{ github.base_ref }}" == "sit-branch" ]; then
