@@ -1,0 +1,15 @@
+{
+  "required" : [ "AccountVariable" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "AccountVariable" : {
+      "title" : "AccountVariable",
+      "description" : "record id as input",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType",
+  "lightning:textIndexed" : true
+}
