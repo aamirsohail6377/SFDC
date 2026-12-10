@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Sales_Deal</fullName>
+    <columns>NAME</columns>
+    <columns>Facility__c</columns>
+    <columns>Medical_Professional__c</columns>
+    <columns>Product__c</columns>
+    <columns>Quantity__c</columns>
+    <columns>OBJECT_ID</columns>
+    <columns>Stage__c</columns>
+    <columns>Amount__c</columns>
+    <filterScope>Mine</filterScope>
+    <label>All Sales Deal</label>
+</ListView>
