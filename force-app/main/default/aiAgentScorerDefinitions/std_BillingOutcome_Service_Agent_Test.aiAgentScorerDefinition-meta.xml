@@ -12,7 +12,7 @@
         </agentAssociation>
         <description>Shows the outcome of a billing session. A positive outcome indicates the customer was billed for this session and a negative one indicates the no billing for this session</description>
         <engine>
-            <engineType>BillingResolution</engineType>
+            <engineType>BusinessContext</engineType>
         </engine>
         <label>Resolutions Score</label>
         <outputEnumValue>
