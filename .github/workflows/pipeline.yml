@@ -33,6 +33,15 @@ on:
       - harsh-branch
       - main
 
+permissions:
+  contents: read
+  checks: write
+
+env:
+  AGENT_API_NAME: ${{ vars.AGENT_API_NAME }}
+  AGENT_TEST_API_NAME: ${{ vars.AGENT_TEST_API_NAME || 'Agent_Regression_Tests' }}
+
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
