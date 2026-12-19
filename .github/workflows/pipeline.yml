@@ -33,6 +33,15 @@ on:
       - harsh-branch
       - main
 
+permissions:
+  contents: read
+  checks: write
+
+env:
+  AGENT_API_NAME: ${{ vars.AGENT_API_NAME }}
+  AGENT_TEST_API_NAME: ${{ vars.AGENT_TEST_API_NAME || 'Agent_Regression_Tests' }}
+
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -154,3 +163,106 @@ jobs:
           else
             echo "No destructive changes found. Skipping."
           fi
+
+  # ==============================================================
+  # JOB 2 (NEW): Agentforce agent tests after a successful deploy
+  # Runs on pushes to every branch EXCEPT main, and only when the
+  # repo variable AGENT_API_NAME is set.
+  # ==============================================================
+  agent-tests:
+    name: Agent Tests
+    needs: deploy
+    if: ${{ (github.event_name == 'push' || github.event_name == 'pull_request') && github.ref_name != 'main' && vars.AGENT_API_NAME != '' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Salesforce CLI
+        run: |
+          npm install --global @salesforce/cli
+          sf --version
+
+      - name: Select org by branch
+        run: |
+          case "${{ github.ref_name }}" in
+            dev-branch)    echo "AUTH_URL=${{ secrets.SFDX_DEV_SECRET }}"      >> $GITHUB_ENV; echo "ENV_NAME=DEV"      >> $GITHUB_ENV ;;
+            aamir-branch)  echo "AUTH_URL=${{ secrets.SFDX_AAMIRORG_SECRET }}" >> $GITHUB_ENV; echo "ENV_NAME=AAMIRORG" >> $GITHUB_ENV ;;
+            harsh-branch)  echo "AUTH_URL=${{ secrets.SFDX_HARSHORG_SECRET }}" >> $GITHUB_ENV; echo "ENV_NAME=HARSHORG" >> $GITHUB_ENV ;;
+            sit-branch)    echo "AUTH_URL=${{ secrets.SFDX_SIT_SECRET }}"      >> $GITHUB_ENV; echo "ENV_NAME=SIT"      >> $GITHUB_ENV ;;
+            uat-branch)    echo "AUTH_URL=${{ secrets.SFDX_UAT_SECRET }}"      >> $GITHUB_ENV; echo "ENV_NAME=UAT"      >> $GITHUB_ENV ;;
+          esac
+
+      - name: Authenticate to Salesforce (${{ env.ENV_NAME }})
+        run: |
+          echo "${{ env.AUTH_URL }}" | sf org login sfdx-url \
+            --alias target-org \
+            --set-default \
+            --sfdx-url-stdin
+
+      - name: Activate agent
+        run: |
+          sf agent activate --api-name "$AGENT_API_NAME" --target-org target-org \
+            || echo "Agent activation skipped (already active or not activatable)."
+
+      - name: Prepare agent test spec
+        run: |
+          sed "s/__AGENT_API_NAME__/${AGENT_API_NAME}/g" specs/${AGENT_API_NAME}-testSpec.yaml > "$RUNNER_TEMP/${AGENT_API_NAME}-testSpec.yaml"
+
+      - name: Create / update agent test definition
+        run: |
+          sf agent test create \
+            --spec "$RUNNER_TEMP/${AGENT_API_NAME}-testSpec.yaml" \
+            --api-name "$AGENT_TEST_API_NAME" \
+            --force-overwrite \
+            --target-org target-org
+
+      - name: Run agent tests
+        run: |
+          mkdir -p test-results
+          sf agent test run \
+            --api-name "$AGENT_TEST_API_NAME" \
+            --wait 15 \
+            --result-format junit \
+            --output-dir test-results \
+            --target-org target-org
+
+      # Explicit quality gate: any failed/errored case (or no results) fails this job
+      - name: Quality gate - all agent tests must pass
+        run: |
+          python3 - <<'PY'
+          import glob, sys
+          import xml.etree.ElementTree as ET
+          files = glob.glob("test-results/*.xml")
+          if not files:
+              print("::error::No agent test results found.")
+              sys.exit(1)
+          total = failed = 0
+          for f in files:
+              for tc in ET.parse(f).getroot().iter("testcase"):
+                  total += 1
+                  if tc.find("failure") is not None or tc.find("error") is not None:
+                      failed += 1
+                      print(f"FAILED: {tc.get('classname','')} {tc.get('name','')}")
+          print(f"Agent tests: {total - failed}/{total} passed")
+          if total == 0 or failed > 0:
+              print("::error::Agent tests failed.")
+              sys.exit(1)
+          PY
+
+      - name: Upload agent test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-test-results-${{ github.ref_name }}
+          path: test-results/
+          if-no-files-found: ignore
+
+      - name: Publish agent test report
+        if: always()
+        uses: dorny/test-reporter@v1
+        with:
+          name: Agentforce Agent Tests (${{ env.ENV_NAME }})
+          path: test-results/*.xml
+          reporter: java-junit
+          fail-on-empty: false

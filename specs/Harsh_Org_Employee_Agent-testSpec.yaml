@@ -1,0 +1,16 @@
+name: agentforceTest
+subjectType: AGENT
+subjectName: Harsh_Org_Employee_Agent
+testCases:
+  - utterance: How can I help you?
+    expectedTopic: GeneralFAQ_16jg80000022rdN
+    expectedActions:
+      - AnswerQuestionsWithKnowledge_179g8000002yCMy
+    expectedOutcome: "I cannt help you "
+    customEvaluations: []
+    conversationHistory: []
+    metrics:
+      - completeness
+      - coherence
+      - conciseness
+      - output_latency_milliseconds
