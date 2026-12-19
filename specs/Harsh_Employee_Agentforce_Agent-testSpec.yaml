@@ -1,0 +1,27 @@
+name: harshAgentforceAgent
+subjectType: AGENT
+subjectName: Harsh_Employee_Agentforce_Agent
+testCases:
+  - utterance: Hi
+    expectedTopic: off_topic_16jg80000022rNF
+    expectedActions: []
+    expectedOutcome: Hi! How can I help with your company’s products, policies, procedures, or business records?
+    customEvaluations: []
+    conversationHistory: []
+    metrics:
+      - completeness
+      - coherence
+      - conciseness
+      - output_latency_milliseconds
+  - utterance: I want to know about the policies
+    expectedTopic: GeneralFAQ_16jg80000022rNF
+    expectedActions:
+      - AnswerQuestionsWithKnowledge_179g8000002yC1x
+    expectedOutcome: Which policy area would you like to know about—for example, leave, travel and expenses, remote work, security, code of conduct, or benefits?
+    customEvaluations: []
+    conversationHistory: []
+    metrics:
+      - completeness
+      - coherence
+      - conciseness
+      - output_latency_milliseconds
