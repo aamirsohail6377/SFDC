@@ -172,7 +172,7 @@ jobs:
   agent-tests:
     name: Agent Tests
     needs: deploy
-    if: ${{ github.event_name == 'push' && github.ref_name != 'main' && vars.AGENT_API_NAME != '' }}
+    if: ${{ (github.event_name == 'push' || github.event_name == 'pull_request') && github.ref_name != 'main' && vars.AGENT_API_NAME != '' }}
     runs-on: ubuntu-latest
 
     steps:
