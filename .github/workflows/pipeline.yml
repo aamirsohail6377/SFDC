@@ -207,12 +207,12 @@ jobs:
 
       - name: Prepare agent test spec
         run: |
-          sed "s/__AGENT_API_NAME__/${AGENT_API_NAME}/g" specs/Harsh_Org_Employee_Agent-testSpec.yaml > "$RUNNER_TEMP/Harsh_Org_Employee_Agent-testSpec.yaml"
+          sed "s/__AGENT_API_NAME__/${AGENT_API_NAME}/g" specs/${AGENT_API_NAME}-testSpec.yaml > "$RUNNER_TEMP/${AGENT_API_NAME}-testSpec.yaml"
 
       - name: Create / update agent test definition
         run: |
           sf agent test create \
-            --spec "$RUNNER_TEMP/Harsh_Org_Employee_Agent-testSpec.yaml" \
+            --spec "$RUNNER_TEMP/${AGENT_API_NAME}-testSpec.yaml" \
             --api-name "$AGENT_TEST_API_NAME" \
             --force-overwrite \
             --target-org target-org
