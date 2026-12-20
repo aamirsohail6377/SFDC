@@ -5,7 +5,7 @@
     <subjectType>AGENT</subjectType>
     <testCase>
         <expectation>
-            <expectedValue>off_topic</expectedValue>
+            <expectedValue>off_topic_16jg80000022rNF</expectedValue>
             <name>topic_sequence_match</name>
         </expectation>
         <expectation>
@@ -43,7 +43,7 @@
             <name>action_sequence_match</name>
         </expectation>
         <expectation>
-            <expectedValue>Hi, I'm Agentforce! I use AI to search trusted sources, and more. Ask me "What else can you do?" to see how I can simplify your workday. How can I help?</expectedValue>
+            <expectedValue>Which policy area would you like to know about—for example, leave, travel and expenses, remote work, security, code of conduct, or benefits?</expectedValue>
             <name>bot_response_rating</name>
         </expectation>
         <expectation>
